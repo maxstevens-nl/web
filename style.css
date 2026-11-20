@@ -1,20 +1,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Monda:wght@400..700&display=swap');
 
 body {
-    margin: 40px auto;
-    padding: 0 10px;
+    margin: 2.5rem auto;
+    padding: 0 0.625rem;
     font-family: "Monda", sans-serif;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
-h1,
+h1 {
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
 h2,
 h3,
 h4,
 h5,
 h6 {
     font-weight: 500;
-    font-size: 1.2rem;
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    margin-bottom: 4px;
+}
+
+h2 + ul {
+    margin-top: 0;
+}
+
+.work {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.5rem;
+    width: 100%;
+}
+
+.work li {
+    display: contents;
+}
+
+.work span span,
+.work a {
+    white-space: nowrap;
+}
+
+.muted {
+    opacity: 0.6;
 }
 
 ul {
@@ -24,18 +54,37 @@ ul {
 
 a {
     color: inherit;
+    text-decoration-color: rgba(128, 128, 128, 0.5);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-color: currentColor;
+}
+
+a[href^="http"]::after {
+    content: "";
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-left: 2px;
+    background-color: currentColor;
+    opacity: 0.6;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M7 7h10v10'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7'/%3E%3Cpath d='M7 7h10v10'/%3E%3C/svg%3E") no-repeat center / contain;
+    vertical-align: -1px;
+    transition: transform 150ms ease, opacity 150ms ease;
+}
+
+a[href^="http"]:hover::after {
+    opacity: 1;
+    transform: translate(1.5px, -1.5px);
 }
 
 @media (prefers-color-scheme: dark) {
   body {
     color:#c9d1d9;
     background:#0d1117
-  }
-  a:link {
-    color:#58a6ff
-  }
-  a:visited {
-    color:#8e96f0
   }
 }
 
